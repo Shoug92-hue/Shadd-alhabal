@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شدّ الحبل العلمي 🪢</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--a:#FF6B6B;--b:#4ECDC4;--gold:#FFD93D;--green:#6BCB77;--purple:#C77DFF;--orange:#FF9F1C}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;min-height:100vh;
+  background:linear-gradient(135deg,#FFF9C4 0%,#E0F7FA 25%,#F3E5F5 55%,#FFF9C4 100%);
+  background-size:400% 400%;animation:bgS 10s ease infinite;overflow-x:hidden}
+@keyframes bgS{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+.blobs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;opacity:.17;animation:blobF 7s ease-in-out infinite}
+.blob:nth-child(1){width:140px;height:140px;background:#FF6B6B;top:7%;left:3%;animation-delay:0s}
+.blob:nth-child(2){width:90px;height:90px;background:#4ECDC4;top:14%;right:5%;animation-delay:1.3s}
+.blob:nth-child(3){width:180px;height:180px;background:#FFD93D;bottom:10%;left:7%;animation-delay:2.6s;border-radius:40% 60%/40% 60%}
+.blob:nth-child(4){width:110px;height:110px;background:#C77DFF;bottom:18%;right:3%;animation-delay:.8s}
+.blob:nth-child(5){width:70px;height:70px;background:#6BCB77;top:43%;left:47%;animation-delay:3.5s}
+.blob:nth-child(6){width:95px;height:95px;background:#FF9F1C;top:33%;left:1%;animation-delay:2s;border-radius:30% 70%/50% 50%}
+.blob:nth-child(7){width:65px;height:65px;background:#FF85A1;top:63%;right:13%;animation-delay:1.7s}
+@keyframes blobF{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-20px) rotate(12deg)}}
+
+.screen{display:none;min-height:100vh;position:relative;z-index:1;padding:18px}
+.screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+.gtitle{font-family:‘Tajawal’,sans-serif;font-size:clamp(1.7rem,5vw,3rem);font-weight:900;text-align:center;
+background:linear-gradient(135deg,#FF6B6B,#FF9F1C,#FFD93D,#6BCB77,#4ECDC4,#C77DFF);
+background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+animation:gtA 3s ease infinite,gtB 2.5s ease infinite;margin-bottom:6px}
+@keyframes gtA{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes gtB{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.sub{color:#666;font-size:.95rem;text-align:center;margin-bottom:22px;font-weight:600}
+
+.join-card{background:rgba(255,255,255,.9);backdrop-filter:blur(20px);border-radius:30px;
+padding:32px 36px;width:90%;max-width:460px;
+box-shadow:0 20px 55px rgba(0,0,0,.12),0 0 0 3px rgba(255,217,61,.25);border:2px solid rgba(255,255,255,.95)}
+.join-card h2{font-size:1.25rem;font-weight:900;color:#444;margin-bottom:18px;text-align:center}
+.inp-row{display:flex;gap:10px;margin-bottom:14px}
+.inp{flex:1;padding:13px 18px;border:2.5px solid #e8e8e8;border-radius:16px;
+font-family:‘Cairo’,sans-serif;font-size:1rem;background:white;transition:all .3s;outline:none;text-align:right}
+.inp:focus{border-color:#FFD93D;box-shadow:0 0 0 4px rgba(255,217,61,.2)}
+.join-btn{padding:13px 22px;border:none;border-radius:16px;
+background:linear-gradient(135deg,#FFD93D,#FF9F1C);color:white;font-size:1rem;cursor:pointer;
+transition:all .2s;box-shadow:0 4px 14px rgba(255,159,28,.38);font-family:‘Cairo’,sans-serif;font-weight:700}
+.join-btn:hover{transform:scale(1.05)}
+.waitlist{background:rgba(255,217,61,.08);border:2px dashed rgba(255,217,61,.5);border-radius:18px;
+padding:14px;min-height:64px;margin-bottom:16px}
+.wl-lbl{font-size:.77rem;color:#bbb;font-weight:700;margin-bottom:8px}
+.names-cloud{display:flex;flex-wrap:wrap;gap:7px}
+.ntag{padding:5px 13px;border-radius:20px;background:rgba(199,125,255,.15);color:#7b2ff7;
+border:1.5px solid rgba(199,125,255,.35);font-size:.84rem;font-weight:700;display:flex;align-items:center;gap:5px}
+.ntag.you{background:rgba(107,203,119,.2);color:#1a7a32;border-color:#6BCB77}
+.cnt-badge{display:none;background:rgba(107,203,119,.2);color:#27ae60;border-radius:12px;
+padding:4px 14px;font-weight:700;font-size:.88rem;margin-bottom:14px;border:1.5px solid rgba(107,203,119,.4)}
+.admin-split-btn{width:100%;padding:16px;border:none;border-radius:18px;
+background:linear-gradient(135deg,#C77DFF,#FF6B6B);color:white;font-family:‘Cairo’,sans-serif;
+font-size:1.1rem;font-weight:900;cursor:pointer;transition:all .3s;
+box-shadow:0 8px 24px rgba(199,125,255,.4);display:none}
+.admin-split-btn.show{display:block;animation:pulse 1.5s ease infinite}
+.admin-split-btn:hover{transform:translateY(-3px)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.waiting-msg{text-align:center;color:#aaa;font-size:.9rem;font-weight:600;padding:8px;
+background:rgba(255,255,255,.6);border-radius:12px;margin-top:6px}
+
+.role-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 18px;border-radius:20px;
+font-weight:900;font-size:.9rem;margin-bottom:14px;width:fit-content;margin-left:auto;margin-right:auto}
+.role-badge.admin{background:rgba(255,159,28,.2);color:#e67e22;border:2px solid rgba(255,159,28,.4)}
+.role-badge.player{background:rgba(78,205,196,.2);color:#0e9e95;border:2px solid rgba(78,205,196,.4)}
+
+.teams-reveal{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:90%;max-width:700px;margin-bottom:26px}
+.team-card{border-radius:24px;padding:22px;text-align:center;box-shadow:0 12px 35px rgba(0,0,0,.1);animation:slideUp .5s ease both}
+.team-card.tca{background:linear-gradient(160deg,#FFE8E8,#FFD0D0);border:3px solid #FF6B6B}
+.team-card.tcb{background:linear-gradient(160deg,#E0FAFA,#C8F5F2);border:3px solid #4ECDC4;animation-delay:.15s}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.tc-title{font-size:1.5rem;font-weight:900;margin-bottom:14px}
+.tca .tc-title{color:#FF6B6B}.tcb .tc-title{color:#4ECDC4}
+.member-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.member-item{background:rgba(255,255,255,.75);border-radius:12px;padding:8px 14px;
+font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:8px;justify-content:center}
+.tca .member-item{color:#c0392b}.tcb .member-item{color:#0e9e95}
+.member-item.you-item{box-shadow:0 0 0 3px #FFD93D;background:rgba(255,217,61,.2)}
+.proceed-btn{padding:16px 45px;border:none;border-radius:20px;
+background:linear-gradient(135deg,#6BCB77,#4ECDC4);color:white;
+font-family:‘Cairo’,sans-serif;font-size:1.2rem;font-weight:900;cursor:pointer;
+box-shadow:0 8px 24px rgba(107,203,119,.4);animation:pulse 1.5s ease infinite;transition:all .3s}
+.proceed-btn:hover{transform:translateY(-3px)}
+.you-in-team{font-size:1rem;color:#555;font-weight:700;margin-bottom:16px;
+background:rgba(255,217,61,.3);padding:10px 24px;border-radius:14px;border:2px solid rgba(255,217,61,.5)}
+
+#gameScreen{padding:10px 8px}
+.game-header{display:flex;justify-content:space-between;align-items:center;
+width:100%;max-width:980px;margin:0 auto 11px;padding:9px 16px;
+background:rgba(255,255,255,.88);border-radius:18px;backdrop-filter:blur(15px);
+box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.score-chip{font-size:1.35rem;font-weight:900;padding:6px 17px;border-radius:13px}
+.sca{background:rgba(255,107,107,.15);color:#FF6B6B}
+.scb{background:rgba(78,205,196,.15);color:#4ECDC4}
+.q-ctr{font-size:.84rem;color:#999;font-weight:700;background:rgba(255,217,61,.2);padding:5px 13px;border-radius:10px}
+
+.tug-field{width:100%;max-width:980px;margin:0 auto 11px;background:rgba(255,255,255,.78);
+border-radius:22px;padding:11px 15px;backdrop-filter:blur(15px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.field-ground{position:relative;height:115px;display:flex;align-items:center;overflow:visible}
+.grass{position:absolute;bottom:0;left:0;right:0;height:26px;
+background:linear-gradient(180deg,#a8e063,#56ab2f);border-radius:0 0 11px 11px;z-index:0}
+.grass::before{content:’’;position:absolute;top:-7px;left:0;right:0;height:13px;
+background:repeating-linear-gradient(90deg,#6BCB77 0px,#56ab2f 13px,#6BCB77 26px);
+border-radius:50% 50% 0 0/7px 7px 0 0}
+.rope-container{position:absolute;left:13%;right:13%;top:50%;transform:translateY(-50%);height:13px;z-index:2}
+.rope-visual{position:absolute;inset:0;border-radius:7px;
+background:repeating-linear-gradient(90deg,#8B4513 0px,#A0522D 4px,#6B3410 8px,#8B4513 12px);
+box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.rope-mark{position:absolute;top:-8px;width:30px;height:30px;background:#FFD93D;border-radius:50%;
+border:3px solid white;box-shadow:0 3px 10px rgba(0,0,0,.25);
+transition:left .9s cubic-bezier(.34,1.56,.64,1);z-index:5;left:calc(50% - 15px);
+display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:900;color:white}
+.chars-wrap{position:absolute;inset:0;z-index:3;display:flex;align-items:flex-end;
+justify-content:space-between;padding-bottom:26px}
+.team-chars{display:flex;align-items:flex-end}
+.team-chars.left{flex-direction:row-reverse;padding-right:5px}
+.team-chars.right{flex-direction:row;padding-left:5px}
+.char{font-size:1.9rem;line-height:1;filter:drop-shadow(2px 2px 3px rgba(0,0,0,.2));
+animation:charI 2s ease-in-out infinite}
+.char:nth-child(1){animation-delay:0s}.char:nth-child(2){animation-delay:.35s}.char:nth-child(3){animation-delay:.7s}
+@keyframes charI{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.char.win-pull{animation:charP .25s ease infinite alternate}
+@keyframes charP{from{transform:translateY(0) scaleX(1)}to{transform:translateY(-5px) scaleX(1.05)}}
+.field-lbl{position:absolute;top:5px;font-weight:900;font-size:.9rem;padding:4px 13px;border-radius:20px}
+.field-lbl.fl{right:3%;background:rgba(255,107,107,.2);color:#FF6B6B}
+.field-lbl.fr{left:3%;background:rgba(78,205,196,.2);color:#4ECDC4}
+
+.question-box{width:100%;max-width:980px;margin:0 auto 11px;background:rgba(255,255,255,.92);
+border-radius:20px;padding:16px 22px;box-shadow:0 6px 20px rgba(0,0,0,.08);
+border:2px solid rgba(255,217,61,.4);text-align:center}
+.q-lbl{font-size:.76rem;color:#bbb;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.q-text{font-size:1.2rem;font-weight:900;color:#333;line-height:1.5}
+
+.mcq-grid{width:100%;max-width:980px;margin:0 auto 9px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt-btn{padding:13px 15px;border:3px solid #e8e8e8;border-radius:15px;
+background:rgba(255,255,255,.92);font-family:‘Cairo’,sans-serif;
+font-size:.97rem;font-weight:700;cursor:pointer;transition:all .2s;
+box-shadow:0 4px 14px rgba(0,0,0,.07);text-align:center;color:#444}
+.opt-btn:hover:not(:disabled){border-color:#FFD93D;transform:translateY(-2px);
+box-shadow:0 7px 19px rgba(255,217,61,.3);background:rgba(255,249,200,.95)}
+.opt-btn.opt-correct{background:linear-gradient(135deg,#d4f5dd,#a8e6b0)!important;
+border-color:#6BCB77!important;color:#1a7a32!important;animation:cPop .4s ease}
+.opt-btn.opt-wrong{background:linear-gradient(135deg,#ffe0e0,#ffc5c5)!important;
+border-color:#FF6B6B!important;color:#c0392b!important;animation:wShake .4s ease}
+.opt-btn.opt-dim{opacity:.38;cursor:not-allowed;transform:none!important;pointer-events:none}
+@keyframes cPop{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes wShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.my-team-bar{width:100%;max-width:980px;margin:0 auto 8px;
+text-align:center;font-size:.88rem;font-weight:900;padding:8px 16px;border-radius:14px}
+.my-team-bar.team-a{background:rgba(255,107,107,.15);color:#c0392b;border:1.5px solid rgba(255,107,107,.3)}
+.my-team-bar.team-b{background:rgba(78,205,196,.15);color:#0e9e95;border:1.5px solid rgba(78,205,196,.3)}
+
+.speed-panel{width:100%;max-width:980px;margin:0 auto 9px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.spd-box{border-radius:15px;padding:9px 13px;text-align:center;font-weight:700;font-size:.88rem;
+border:2px solid #eee;transition:all .3s;display:flex;align-items:center;justify-content:center;
+gap:6px;background:rgba(255,255,255,.7);color:#bbb;min-height:48px}
+.spd-box.spd-wait{background:rgba(255,217,61,.1);color:#c9960e;border-color:rgba(255,217,61,.4)}
+.spd-box.spd-win{background:rgba(107,203,119,.2);color:#1a7a32;border-color:#6BCB77;animation:cPop .4s ease}
+.spd-box.spd-lose{background:rgba(255,107,107,.1);color:#c0392b;border-color:rgba(255,107,107,.3)}
+
+.inst-strip{width:100%;max-width:980px;margin:0 auto 7px;text-align:center;
+font-size:.8rem;color:#aaa;font-weight:600;background:rgba(255,255,255,.6);border-radius:11px;padding:6px 12px}
+.inst-strip span{color:#FF9F1C;font-weight:800}
+
+.admin-panel{width:100%;max-width:980px;margin:7px auto 0;padding:10px 15px;
+background:rgba(255,159,28,.1);border-radius:14px;border:1.5px solid rgba(255,159,28,.3);
+display:none;align-items:center;justify-content:space-between;gap:10px}
+.admin-panel.show{display:flex}
+.admin-label{font-size:.82rem;color:#e67e22;font-weight:700}
+.admin-next-btn{padding:10px 22px;border:none;border-radius:12px;
+background:linear-gradient(135deg,#FF9F1C,#FFD93D);color:white;
+font-family:‘Cairo’,sans-serif;font-size:.9rem;font-weight:900;cursor:pointer;transition:all .2s}
+.admin-next-btn:hover{transform:translateY(-2px)}
+
+.fb-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.fb-badge{font-size:3.3rem;font-weight:900;padding:17px 33px;border-radius:26px;opacity:0;transform:scale(.4);pointer-events:none}
+.fb-badge.show{animation:badgePop 1.6s ease forwards}
+@keyframes badgePop{0%{opacity:0;transform:scale(.3) rotate(-10deg)}30%{opacity:1;transform:scale(1.2) rotate(5deg)}60%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(.8) translateY(-60px)}}
+.fb-badge.fb-c{background:linear-gradient(135deg,#6BCB77,#FFD93D);color:white;box-shadow:0 15px 50px rgba(107,203,119,.5)}
+.fb-badge.fb-w{background:linear-gradient(135deg,#FF6B6B,#FF9F1C);color:white;box-shadow:0 15px 50px rgba(255,107,107,.5)}
+
+.confetti-piece{position:fixed;z-index:999;animation:confettiFall linear forwards;pointer-events:none}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+.win-card{background:rgba(255,255,255,.92);border-radius:34px;padding:42px 52px;
+max-width:530px;width:90%;box-shadow:0 30px 80px rgba(0,0,0,.14);
+border:3px solid rgba(255,217,61,.5);text-align:center;
+animation:winIn .8s cubic-bezier(.34,1.56,.64,1);position:relative;z-index:1}
+@keyframes winIn{from{opacity:0;transform:scale(.5) rotate(-5deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.win-trophy{font-size:5rem;animation:trophyA 2s ease infinite}
+@keyframes trophyA{0%,100%{transform:scale(1) rotate(-5deg)}50%{transform:scale(1.12) rotate(5deg)}}
+.win-title{font-size:1.75rem;font-weight:900;margin:8px 0}
+.win-name{font-size:2.4rem;font-weight:900;margin-bottom:14px}
+.win-stars{font-size:2.4rem;letter-spacing:6px;margin-bottom:14px}
+.win-members{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:17px}
+.win-tag{padding:5px 15px;border-radius:20px;font-weight:700;font-size:.87rem}
+.win-score{font-size:1rem;color:#777;font-weight:700;background:rgba(255,217,61,.2);
+padding:9px 22px;border-radius:14px;display:inline-block;margin-bottom:20px}
+.you-won-badge{font-size:1.1rem;font-weight:900;background:linear-gradient(135deg,#FFD93D,#6BCB77);
+color:white;padding:10px 24px;border-radius:16px;margin-bottom:16px;display:none}
+.restart-btn{padding:14px 38px;border:none;border-radius:17px;
+background:linear-gradient(135deg,#FF6B6B,#C77DFF);color:white;
+font-family:‘Cairo’,sans-serif;font-size:1.15rem;font-weight:900;cursor:pointer;
+box-shadow:0 10px 25px rgba(199,125,255,.4);animation:pulse 1.5s ease infinite;transition:all .3s}
+.restart-btn:hover{transform:translateY(-3px)}
+
+.loading-screen{position:fixed;inset:0;z-index:200;background:rgba(255,255,255,.95);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.loader{width:50px;height:50px;border:5px solid #FFD93D;border-top-color:#FF6B6B;
+border-radius:50%;animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-screen p{font-size:1.1rem;font-weight:700;color:#666}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+background:#FF6B6B;color:white;padding:12px 24px;border-radius:16px;
+font-weight:700;font-size:.9rem;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media(max-width:600px){
+.teams-reveal{grid-template-columns:1fr}
+.mcq-grid{grid-template-columns:1fr}
+.speed-panel{grid-template-columns:1fr}
+.char{font-size:1.4rem}
+.q-text{font-size:1rem}
+.win-card{padding:28px 20px}
+.win-name{font-size:1.7rem}
+}
+</style>
+
+</head>
+<body>
+<div class="blobs">
+  <div class="blob"></div><div class="blob"></div><div class="blob"></div>
+  <div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div>
+</div>
+
+<div class="loading-screen" id="loadingScreen">
+  <div class="loader"></div>
+  <p>🔥 جاري الاتصال...</p>
+</div>
+
+<div id="joinScreen" class="screen">
+  <div class="gtitle">🪢 شدّ الحبل العلمي 🔬</div>
+  <p class="sub">✨ سجّلي اسمك وانتظري بدء اللعبة ✨</p>
+
+  <div class="join-card">
+    <div class="role-badge" id="roleBadge" style="display:none"></div>
+    <h2 id="joinTitle">👩‍🎓 سجّلي اسمك للانضمام</h2>
+
+```
+<div class="inp-row" id="joinRow">
+  <input type="text" class="inp" id="nameInp" placeholder="✏️ اسمك هنا..." onkeypress="if(event.key==='Enter')joinGame()">
+  <button class="join-btn" onclick="joinGame()">انضمي ✅</button>
+</div>
+
+<div class="waitlist">
+  <div class="wl-lbl">👩‍🎓 المنتظرات (<span id="waitCount">0</span>)</div>
+  <div class="names-cloud" id="waitCloud"></div>
+</div>
+
+<div class="cnt-badge" id="cntBadge"></div>
+
+<button class="admin-split-btn" id="adminSplitBtn" onclick="adminSplit()">
+  🎲 قسّمي الفرق عشوائياً وابدأي اللعبة!
+</button>
+
+<p class="waiting-msg" id="waitMsg">⏳ انتظري حتى تقسّم المعلمة الفرق...</p>
+```
+
+  </div>
+</div>
+
+<div id="revealScreen" class="screen">
+  <div class="gtitle">🎉 الفرق جاهزة! 🎉</div>
+  <p class="you-in-team" id="youInTeam"></p>
+  <div class="teams-reveal">
+    <div class="team-card tca">
+      <div class="tc-title">🔴 الفريق أ</div>
+      <ul class="member-list" id="revealA"></ul>
+    </div>
+    <div class="team-card tcb">
+      <div class="tc-title">🟢 الفريق ب</div>
+      <ul class="member-list" id="revealB"></ul>
+    </div>
+  </div>
+  <button class="proceed-btn" id="proceedBtn" onclick="adminStartGame()" style="display:none">🪢 ابدأي اللعبة! 🪢</button>
+  <p class="waiting-msg" id="revealWaitMsg" style="display:none">⏳ انتظري حتى تبدأ المعلمة اللعبة...</p>
+</div>
+
+<div id="gameScreen" class="screen">
+  <div class="game-header">
+    <div class="score-chip sca">🔴 أ: <span id="sA">0</span></div>
+    <div class="q-ctr" id="qCtr">السؤال 1 / 8</div>
+    <div class="score-chip scb">🟢 ب: <span id="sB">0</span></div>
+  </div>
+
+  <div class="tug-field">
+    <div class="field-ground">
+      <div class="field-lbl fl">الفريق أ</div>
+      <div class="field-lbl fr">الفريق ب</div>
+      <div class="chars-wrap">
+        <div class="team-chars left" id="charsA">
+          <div class="char">🏃‍♀️</div><div class="char">💪</div><div class="char">🧑‍🎓</div>
+        </div>
+        <div class="team-chars right" id="charsB">
+          <div class="char">🧑‍🎓</div><div class="char">💪</div><div class="char">🏃‍♀️</div>
+        </div>
+      </div>
+      <div class="rope-container">
+        <div class="rope-visual"></div>
+        <div class="rope-mark" id="ropeMark">⚡</div>
+      </div>
+      <div class="grass"></div>
+    </div>
+  </div>
+
+  <div class="question-box">
+    <div class="q-lbl">🔬 السؤال العلمي</div>
+    <div class="q-text" id="qText">...</div>
+  </div>
+
+  <div class="my-team-bar" id="myTeamBar"></div>
+
+  <div class="mcq-grid" id="mcqGrid"></div>
+
+  <div class="inst-strip">الأسرع بالضغط على الإجابة الصحيحة <span>يفوز بالنقطة ويشد الحبل! 🪢</span></div>
+
+  <div class="speed-panel">
+    <div class="spd-box" id="spdA">🔴 الفريق أ</div>
+    <div class="spd-box" id="spdB">🟢 الفريق ب</div>
+  </div>
+
+  <div class="admin-panel" id="adminNextPanel">
+    <span class="admin-label">🎓 المعلمة فقط</span>
+    <button class="admin-next-btn" onclick="adminNextQ()">➡️ السؤال التالي</button>
+  </div>
+</div>
+
+<div id="winScreen" class="screen">
+  <div class="win-card">
+    <div class="win-trophy">🏆</div>
+    <div class="win-title">🎉 الفائز هو...</div>
+    <div class="win-name" id="winName"></div>
+    <div class="win-stars">⭐⭐⭐</div>
+    <div class="you-won-badge" id="youWonBadge">🎊 أنتِ في الفريق الفائز!</div>
+    <div class="win-members" id="winMembers"></div>
+    <div class="win-score" id="winScore"></div>
+    <div style="font-size:.84rem;color:#aaa;margin-bottom:18px">🎖️ تكريم الفريق الفائز بنجمة التميز!</div>
+    <button class="restart-btn" id="restartBtn" onclick="adminRestart()" style="display:none">🔄 لعبة جديدة</button>
+  </div>
+</div>
+
+<div class="fb-overlay"><div class="fb-badge" id="fbBadge"></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, set, get, onValue, update, remove }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD1Blib3Ve1-TQBsk1ahw_vgdCLI_rwp2s",
+  authDomain: "powerpuff-girls-2da90.firebaseapp.com",
+  databaseURL: "https://powerpuff-girls-2da90-default-rtdb.firebaseio.com",
+  projectId: "powerpuff-girls-2da90",
+  storageBucket: "powerpuff-girls-2da90.firebasestorage.app",
+  messagingSenderId: "642966236574",
+  appId: "1:642966236574:web:254500467ac0a543943a8f"
+};
+
+const app = initializeApp(firebaseConfig);
+const db  = getDatabase(app);
+
+const QUESTIONS = [
+  {q:"ما المقصود بالاتزان الحراري؟",
+   opts:["تساوي درجات حرارة جسمين متلامسين","زيادة درجة حرارة الجسم الساخن","نقل الحرارة من البارد للساخن","تحويل الطاقة الحرارية لضوء"],ans:0},
+  {q:"أيّ المواد التالية تُعدّ عازلاً للحرارة؟",
+   opts:["الحديد","النحاس","الخشب","الألمنيوم"],ans:2},
+  {q:"لماذا نستخدم الخشب في مقابض أواني الطبخ؟",
+   opts:["لأنه موصل جيد للحرارة","لأنه عازل للحرارة ولا يسخن","لأنه خفيف الوزن فقط","لأنه مقاوم للماء"],ans:1},
+  {q:"هل الألمنيوم موصل أم عازل للحرارة؟",
+   opts:["عازل ممتاز","موصل جيد للحرارة","لا هذا ولا ذاك","يعتمد على سُمكه فقط"],ans:1},
+  {q:"ماذا يحدث عندما يلامس جسم ساخن جسمًا باردًا؟",
+   opts:["يسخن الجسمان معاً بنفس المقدار","تنتقل الحرارة من الساخن للبارد حتى يتساويا","يبرد الجسم الساخن فجأة","لا يحدث أي تغيير"],ans:1},
+  {q:"لماذا يحافظ الترمس على حرارة المشروبات لفترة طويلة؟",
+   opts:["لأنه يولّد حرارة ذاتية","لأن جدرانه عازلة تمنع انتقال الحرارة","لأنه مصنوع من الزجاج الشفاف","لأنه مغلق بإحكام فقط"],ans:1},
+  {q:"أيّ المواد أفضل في عزل الحرارة؟",
+   opts:["الحديد","الألمنيوم","النحاس","الخشب"],ans:3},
+  {q:"أيّ الأمثلة التالية يعكس تطبيقاً للعزل الحراري في الحياة اليومية؟",
+   opts:["أسلاك الكهرباء المعدنية","الملابس الصوفية في الشتاء","أواني الطبخ الحديدية","ألواح الطاقة الشمسية"],ans:1}
+];
+
+const EMOJIS = ['👩‍🎓','🌟','💡','🎯','✨','🏅','🎓','💫','🌈','🔥'];
+const WIN_STEPS = 4;
+const GAME_ROOM = "shadd_alhabl_room";
+
+let myName = null;
+let myTeam = null;
+let isAdmin = false;
+let localQIdx = -1;
+
+const roomRef    = ref(db, GAME_ROOM);
+const playersRef = ref(db, `${GAME_ROOM}/players`);
+const stateRef   = ref(db, `${GAME_ROOM}/state`);
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function showToast(msg,ms=2500){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),ms);
+}
+function showFB(correct){
+  const b=document.getElementById('fbBadge');
+  b.className='fb-badge'; void b.offsetWidth;
+  b.textContent=correct?'🎉 صحيح!':'❌ خطأ!';
+  b.classList.add(correct?'fb-c':'fb-w','show');
+  setTimeout(()=>{b.className='fb-badge';},1700);
+}
+function launchConfetti(){
+  const cols=['#FF6B6B','#4ECDC4','#FFD93D','#6BCB77','#C77DFF','#FF9F1C','#FF85A1'];
+  for(let i=0;i<90;i++) setTimeout(()=>{
+    const p=document.createElement('div'); p.className='confetti-piece';
+    p.style.cssText=`left:${Math.random()*100}vw;top:-10px;
+      background:${cols[Math.floor(Math.random()*cols.length)]};
+      width:${6+Math.random()*9}px;height:${6+Math.random()*9}px;
+      border-radius:${Math.random()>.5?'50%':'3px'};
+      animation-duration:${1.5+Math.random()*2.5}s;animation-delay:${Math.random()*.6}s;`;
+    document.body.appendChild(p); setTimeout(()=>p.remove(),4000);
+  }, i*25);
+}
+
+window.joinGame = async function(){
+  const inp = document.getElementById('nameInp');
+  const name = inp.value.trim();
+  if(!name){ showToast('✏️ أدخلي اسمك أولاً!'); return; }
+
+  const snap = await get(playersRef);
+  const existing = snap.exists() ? Object.values(snap.val()) : [];
+  if(existing.find(p=>p.name===name)){
+    showToast('⚠️ هذا الاسم مسجّل مسبقاً!'); return;
+  }
+
+  myName = name;
+
+  if(existing.length === 0){
+    isAdmin = true;
+    await set(ref(db, `${GAME_ROOM}/adminName`), name);
+  } else {
+    const adminSnap = await get(ref(db, `${GAME_ROOM}/adminName`));
+    if(adminSnap.exists() && adminSnap.val() === name) isAdmin = true;
+  }
+
+  const playerRef = ref(db, `${GAME_ROOM}/players/${encodeURIComponent(name)}`);
+  await set(playerRef, { name, joinedAt: Date.now(), team: null });
+
+  inp.value = '';
+  document.getElementById('joinRow').style.opacity = '.5';
+  document.getElementById('joinRow').style.pointerEvents = 'none';
+  document.getElementById('joinTitle').textContent = `مرحباً ${name}! 👋`;
+
+  const rb = document.getElementById('roleBadge');
+  rb.style.display = 'inline-flex';
+  if(isAdmin){
+    rb.className = 'role-badge admin';
+    rb.textContent = '🎓 أنتِ المعلمة (المشرفة)';
+    document.getElementById('adminSplitBtn').classList.add('show');
+    document.getElementById('waitMsg').style.display = 'none';
+  } else {
+    rb.className = 'role-badge player';
+    rb.textContent = '👩‍🎓 أنتِ لاعبة — انتظري المعلمة';
+  }
+};
+
+onValue(playersRef, snap => {
+  const players = snap.exists() ? Object.values(snap.val()) : [];
+  const cloud = document.getElementById('waitCloud');
+  const badge = document.getElementById('cntBadge');
+  const count = document.getElementById('waitCount');
+
+  count.textContent = players.length;
+  cloud.innerHTML = players.map((p,i)=>{
+    const isMe = p.name === myName;
+    return `<span class="ntag${isMe?' you':''}">${EMOJIS[i%EMOJIS.length]} ${p.name}${isMe?' (أنتِ)':''}</span>`;
+  }).join('');
+
+  if(players.length > 0){
+    badge.style.display='inline-block';
+    badge.textContent=`✅ ${players.length} طالبة منضمة`;
+  } else { badge.style.display='none'; }
+
+  if(isAdmin && players.length >= 2){
+    document.getElementById('adminSplitBtn').classList.add('show');
+  }
+});
+
+window.adminSplit = async function(){
+  const snap = await get(playersRef);
+  if(!snap.exists()){ showToast('لا يوجد لاعبات!'); return; }
+  const players = Object.values(snap.val());
+  if(players.length < 2){ showToast('⚠️ يجب انضمام طالبتين على الأقل!'); return; }
+
+  const arr = [...players];
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  const half = Math.ceil(arr.length/2);
+  const teamA = arr.slice(0,half).map(p=>p.name);
+  const teamB = arr.slice(half).map(p=>p.name);
+
+  const updates = {};
+  teamA.forEach(n=>{ updates[`players/${encodeURIComponent(n)}/team`]='A'; });
+  teamB.forEach(n=>{ updates[`players/${encodeURIComponent(n)}/team`]='B'; });
+  updates['state'] = {
+    phase:'reveal', currentQ:0, ropePos:0, scoreA:0, scoreB:0,
+    teamA, teamB, qLocked:false, aChoice:null, bChoice:null, winner:null
+  };
+  await update(roomRef, updates);
+};
+
+onValue(stateRef, snap => {
+  if(!snap.exists()) return;
+  const state = snap.val();
+  if(state.phase === 'reveal') renderReveal(state);
+  else if(state.phase === 'playing') renderGame(state);
+  else if(state.phase === 'ended') renderWin(state);
+});
+
+function renderReveal(state){
+  document.getElementById('loadingScreen').style.display='none';
+  showScreen('revealScreen');
+
+  const { teamA=[], teamB=[] } = state;
+  myTeam = teamA.includes(myName) ? 'A' : teamB.includes(myName) ? 'B' : null;
+
+  document.getElementById('youInTeam').textContent =
+    myTeam ? `🎉 أنتِ في الفريق ${myTeam==='A'?'أ 🔴':'ب 🟢'}` : '👀 مشاهِدة';
+
+  document.getElementById('revealA').innerHTML =
+    teamA.map((n,i)=>`<li class="member-item${n===myName?' you-item':''}">${EMOJIS[i%EMOJIS.length]} ${n}${n===myName?' ← أنتِ':''}</li>`).join('');
+  document.getElementById('revealB').innerHTML =
+    teamB.map((n,i)=>`<li class="member-item${n===myName?' you-item':''}">${EMOJIS[i%EMOJIS.length]} ${n}${n===myName?' ← أنتِ':''}</li>`).join('');
+
+  if(isAdmin){
+    document.getElementById('proceedBtn').style.display='block';
+    document.getElementById('revealWaitMsg').style.display='none';
+  } else {
+    document.getElementById('proceedBtn').style.display='none';
+    document.getElementById('revealWaitMsg').style.display='block';
+  }
+}
+
+window.adminStartGame = async function(){
+  await update(stateRef, { phase:'playing' });
+};
+
+function renderGame(state){
+  document.getElementById('loadingScreen').style.display='none';
+  showScreen('gameScreen');
+
+  const { currentQ=0, ropePos=0, scoreA=0, scoreB=0,
+          aChoice, bChoice, qLocked=false, winner } = state;
+
+  document.getElementById('sA').textContent = scoreA;
+  document.getElementById('sB').textContent = scoreB;
+  document.getElementById('qCtr').textContent = `السؤال ${currentQ+1} / ${QUESTIONS.length}`;
+  document.getElementById('qText').textContent = QUESTIONS[currentQ].q;
+
+  updateRopeUI(ropePos);
+
+  const mtb = document.getElementById('myTeamBar');
+  if(myTeam){
+    mtb.textContent = myTeam==='A' ? '🔴 أنتِ في الفريق أ — اضغطي على إجابتك!' : '🟢 أنتِ في الفريق ب — اضغطي على إجابتك!';
+    mtb.className = `my-team-bar team-${myTeam==='A'?'a':'b'}`;
+  } else {
+    mtb.textContent='👀 مشاهِدة';
+    mtb.className='my-team-bar';
+  }
+
+  if(localQIdx !== currentQ){
+    localQIdx = currentQ;
+    buildMCQ(currentQ, qLocked, aChoice, bChoice);
+  } else {
+    updateMCQState(currentQ, qLocked, aChoice, bChoice);
+  }
+
+  updateSpdBoxes(state, currentQ);
+
+  const ap = document.getElementById('adminNextPanel');
+  if(isAdmin && qLocked){ ap.classList.add('show'); }
+  else { ap.classList.remove('show'); }
+
+  if(qLocked && winner){
+    document.querySelectorAll(`#chars${winner} .char`).forEach(c=>c.classList.add('win-pull'));
+    document.querySelectorAll(`#chars${winner==='A'?'B':'A'} .char`).forEach(c=>c.classList.remove('win-pull'));
+  } else {
+    document.querySelectorAll('.char').forEach(c=>c.classList.remove('win-pull'));
+  }
+}
+
+function buildMCQ(qIdx, locked, aChoice, bChoice){
+  const q = QUESTIONS[qIdx];
+  const grid = document.getElementById('mcqGrid');
+  grid.innerHTML='';
+  const letters=['أ','ب','ج','د'];
+  q.opts.forEach((opt,idx)=>{
+    const btn=document.createElement('button');
+    btn.className='opt-btn';
+    btn.id='opt'+idx;
+    btn.innerHTML=`<strong>(${letters[idx]})</strong> ${opt}`;
+    btn.onclick=()=>playerTap(idx);
+    grid.appendChild(btn);
+  });
+  updateMCQState(qIdx, locked, aChoice, bChoice);
+}
+
+function updateMCQState(qIdx, locked, aChoice, bChoice){
+  const q = QUESTIONS[qIdx];
+  if(!locked) return;
+
+  const correctBtn = document.getElementById('opt'+q.ans);
+  if(correctBtn) correctBtn.classList.add('opt-correct');
+
+  q.opts.forEach((_,i)=>{
+    if(i!==q.ans){
+      const b=document.getElementById('opt'+i);
+      if(b){ b.classList.add('opt-dim'); b.disabled=true; }
+    }
+  });
+
+  if(aChoice!==null && aChoice!==undefined && aChoice!==q.ans){
+    const b=document.getElementById('opt'+aChoice);
+    if(b) b.classList.add('opt-wrong');
+  }
+  if(bChoice!==null && bChoice!==undefined && bChoice!==q.ans && bChoice!==aChoice){
+    const b=document.getElementById('opt'+bChoice);
+    if(b) b.classList.add('opt-wrong');
+  }
+
+  document.querySelectorAll('.opt-btn').forEach(b=>b.disabled=true);
+}
+
+function updateSpdBoxes(state, qIdx){
+  const {aChoice,bChoice,qLocked,winner} = state;
+
+  if(!qLocked){
+    setSpdBox('A','🔴 الفريق أ — لم يختر بعد','spd-wait');
+    setSpdBox('B','🟢 الفريق ب — لم يختر بعد','spd-wait');
+    return;
+  }
+
+  const letters=['أ','ب','ج','د'];
+
+  if(winner==='A'){
+    setSpdBox('A','🔴 الفريق أ ✅ أول وصحيح! 🎉','spd-win');
+    setSpdBox('B','🟢 الفريق ب — الفريق أ كان أسرع 🏃','spd-lose');
+  } else if(winner==='B'){
+    setSpdBox('B','🟢 الفريق ب ✅ أول وصحيح! 🎉','spd-win');
+    setSpdBox('A','🔴 الفريق أ — الفريق ب كان أسرع 🏃','spd-lose');
+  } else {
+    setSpdBox('A', aChoice!==null&&aChoice!==undefined?`🔴 الفريق أ اختار (${letters[aChoice]}) ❌`:'🔴 الفريق أ — لم يجب','spd-lose');
+    setSpdBox('B', bChoice!==null&&bChoice!==undefined?`🟢 الفريق ب اختار (${letters[bChoice]}) ❌`:'🟢 الفريق ب — لم يجب','spd-lose');
+  }
+}
+
+function setSpdBox(team,msg,cls){
+  const el=document.getElementById('spd'+team);
+  el.textContent=msg; el.className='spd-box '+cls;
+}
+
+function updateRopeUI(ropePos){
+  const mk=document.getElementById('ropeMark');
+  const pct=50+(ropePos/WIN_STEPS)*37;
+  mk.style.left=`calc(${pct}% - 15px)`;
+  if(ropePos<0){mk.style.background='#FF6B6B';mk.textContent='🔴';}
+  else if(ropePos>0){mk.style.background='#4ECDC4';mk.textContent='🟢';}
+  else{mk.style.background='#FFD93D';mk.textContent='⚡';}
+}
+
+window.playerTap = async function(idx){
+  if(!myTeam){ showToast('👀 أنتِ مشاهِدة فقط'); return; }
+  const snap = await get(stateRef);
+  if(!snap.exists()) return;
+  const state = snap.val();
+  if(state.qLocked) return;
+
+  const q = QUESTIONS[state.currentQ];
+  const isCorrect = idx === q.ans;
+  const myChoiceField = myTeam==='A' ? 'aChoice' : 'bChoice';
+  const otherChoiceField = myTeam==='A' ? 'bChoice' : 'aChoice';
+
+  if(state[myChoiceField] !== null && state[myChoiceField] !== undefined) return;
+
+  const otherChoice = state[otherChoiceField];
+
+  if(isCorrect){
+    const winner = myTeam;
+    let newRopePos = state.ropePos || 0;
+    let newScoreA = state.scoreA || 0;
+    let newScoreB = state.scoreB || 0;
+
+    if(winner==='A'){ newScoreA++; newRopePos=Math.max(newRopePos-1,-WIN_STEPS); }
+    else            { newScoreB++; newRopePos=Math.min(newRopePos+1, WIN_STEPS); }
+
+    const updates = {
+      [myChoiceField]: idx,
+      qLocked: true,
+      winner,
+      ropePos: newRopePos,
+      scoreA: newScoreA,
+      scoreB: newScoreB
+    };
+
+    if(Math.abs(newRopePos)>=WIN_STEPS){
+      updates.phase = 'ended';
+      updates.finalWinner = winner;
+    }
+
+    await update(stateRef, updates);
+    showFB(true);
+  } else {
+    const updates = { [myChoiceField]: idx };
+    if(otherChoice!==null && otherChoice!==undefined && otherChoice!==q.ans){
+      updates.qLocked = true;
+      updates.winner = null;
+    }
+    await update(stateRef, updates);
+    showFB(false);
+    showToast('❌ إجابة خاطئة!');
+  }
+};
+
+window.adminNextQ = async function(){
+  const snap = await get(stateRef);
+  if(!snap.exists()) return;
+  const state = snap.val();
+  const nextQ = (state.currentQ||0) + 1;
+
+  if(nextQ >= QUESTIONS.length){
+    const fw = (state.scoreA||0) >= (state.scoreB||0) ? 'A' : 'B';
+    await update(stateRef,{ phase:'ended', finalWinner:fw });
+  } else {
+    localQIdx = -1;
+    await update(stateRef,{
+      currentQ: nextQ, qLocked: false,
+      aChoice: null, bChoice: null, winner: null
+    });
+  }
+};
+
+function renderWin(state){
+  document.getElementById('loadingScreen').style.display='none';
+  showScreen('winScreen');
+
+  const w = state.finalWinner || ((state.scoreA>=state.scoreB)?'A':'B');
+  const teamW = w==='A' ? state.teamA : state.teamB;
+
+  document.getElementById('winName').textContent = w==='A'?'🔴 الفريق أ 🔴':'🟢 الفريق ب 🟢';
+  document.getElementById('winName').style.color = w==='A'?'#FF6B6B':'#4ECDC4';
+  const bg=w==='A'?'rgba(255,107,107,.15)':'rgba(78,205,196,.15)';
+  const col=w==='A'?'#c0392b':'#0e9e95';
+  document.getElementById('winMembers').innerHTML=
+    (teamW||[]).map((n,i)=>`<span class="win-tag" style="background:${bg};color:${col}">${EMOJIS[i%EMOJIS.length]} ${n}</span>`).join('');
+  document.getElementById('winScore').textContent=
+    `الفريق أ: ${state.scoreA||0} نقطة  |  الفريق ب: ${state.scoreB||0} نقطة`;
+
+  if(myTeam===w) document.getElementById('youWonBadge').style.display='block';
+  if(isAdmin) document.getElementById('restartBtn').style.display='block';
+
+  launchConfetti();
+}
+
+window.adminRestart = async function(){
+  await remove(roomRef);
+  location.reload();
+};
+
+setTimeout(()=>{
+  document.getElementById('loadingScreen').style.display='none';
+  if(!document.querySelector('.screen.active')){ showScreen('joinScreen'); }
+}, 1500);
+</script>
+
+</body>
+</html>
